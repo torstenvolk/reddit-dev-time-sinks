@@ -10,6 +10,23 @@
     @media(prefers-color-scheme:dark){:root{--bg:#111714;--card:#18211d;--ink:#eef4f0;--muted:#aebbb4;--line:#34423b;--direct:#55c5a9;--proxy:#6f9488;--accent:#f0a06f;--caveat:#352b18;--caveat-line:#e0ad4c;--shadow:none}}
     *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} main{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:42px 0 36px} header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;margin-bottom:22px}.eyebrow{margin:0 0 10px;color:var(--direct);font-weight:800;font-size:.78rem;letter-spacing:.11em;text-transform:uppercase}h1{margin:0;max-width:930px;font-size:clamp(2rem,4.2vw,4.35rem);line-height:1.02;letter-spacing:-.05em} .period{align-self:start;border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:.82rem;white-space:nowrap}.deck{font-size:clamp(1rem,1.5vw,1.25rem);max-width:940px;color:var(--muted);margin:18px 0 28px}.deck strong{color:var(--ink)}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.chart-card{padding:22px}.chart-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}.chart-head h2,.table-wrap h2{margin:0;font-size:1.15rem}.chart-head p{margin:4px 0 0;color:var(--muted);font-size:.84rem}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.78rem}.key{display:inline-flex;gap:7px;align-items:center}.swatch{width:18px;height:10px;border-radius:3px;background:var(--direct)}.swatch.proxy{background:var(--proxy)}.swatch.skew{background:repeating-linear-gradient(135deg,var(--accent) 0 4px,transparent 4px 8px);border:1px solid var(--accent)}.chart{display:grid;gap:12px}.row{display:grid;grid-template-columns:minmax(210px,2.2fr) minmax(180px,3fr) 54px;gap:13px;align-items:center}.label{font-weight:650;font-size:.88rem;line-height:1.22}.track{height:22px;background:color-mix(in srgb,var(--line) 52%,transparent);border-radius:5px;position:relative;overflow:hidden}.bar{height:100%;width:calc(var(--v) / 1167 * 100%);background:var(--direct);border-radius:5px}.bar.proxy{background:var(--proxy)}.bar.skew{background:repeating-linear-gradient(135deg,var(--accent) 0 6px,color-mix(in srgb,var(--accent) 35%,var(--card)) 6px 12px)}.value{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}.flag{display:block;color:var(--accent);font-size:.7rem;font-weight:800;margin-top:3px}.caveat{margin:18px 0;padding:17px 19px;border-left:5px solid var(--caveat-line);background:var(--caveat);border-radius:12px}.caveat strong{display:block;margin-bottom:5px}.caveat p{margin:0}.table-wrap{padding:22px;overflow:hidden}.table-scroll{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:820px;font-size:.82rem}th{text-align:left;color:var(--muted);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase}th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}td:first-child{font-weight:800}.basis{max-width:430px;color:var(--muted)}tbody tr:last-child td{border-bottom:0}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 7px;font-weight:800;font-size:.68rem;color:var(--ink);margin-right:5px}.tag.proxy{background:color-mix(in srgb,var(--proxy) 26%,transparent)}.tag.skew{border-color:var(--accent);color:var(--accent)}footer{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--muted);font-size:.78rem;margin-top:18px;padding:0 4px}footer p{margin:0}.statline{font-weight:800;color:var(--ink)}
     @media(max-width:760px){main{width:min(100% - 22px,1180px);padding-top:24px}header{grid-template-columns:1fr}.period{justify-self:start}h1{font-size:2.4rem}.chart-card,.table-wrap{padding:16px}.chart-head{display:grid}.row{grid-template-columns:1fr 48px;gap:5px 10px}.label{grid-column:1/-1}.track{height:18px}.value{grid-column:2}.track{grid-column:1}.flag{display:inline;margin-left:6px}.table-scroll{overflow:visible}table{min-width:0}thead{display:none}tbody tr{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));gap:8px 6px;padding:14px 0;border-bottom:1px solid var(--line)}tbody tr:last-child{border-bottom:0}td,tbody tr:last-child td{border:0;padding:0}td:first-child{grid-row:1/4;font-size:1rem}td:nth-child(2){grid-column:2/-1;font-weight:700}td.num{text-align:left}td.num::before{display:block;color:var(--muted);font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800}td:nth-child(3)::before{content:'Posts'}td:nth-child(4)::before{content:'Comments'}td:nth-child(5)::before{content:'Total'}td:nth-child(6){grid-column:2/-1}.basis{max-width:none}footer{grid-template-columns:1fr}}
+    #chart-hint{font-weight:700;color:var(--ink)}
+    .chart-button,.table-button,.debate-close{font:inherit;color:inherit;cursor:pointer}
+    .chart-button{width:100%;padding:0;border:0;border-radius:5px;background:transparent;text-align:left}
+    .chart-button:hover,.chart-button[aria-expanded="true"],tbody tr[data-rank]:hover,.debate-close:hover{background:color-mix(in srgb,var(--direct) 12%,var(--card))}
+    .chart-button[aria-expanded="true"]{outline:2px solid var(--direct);outline-offset:3px}
+    .chart-button:focus-visible,.table-button:focus-visible,.debate-close:focus-visible,#debate-item:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+    .table-button{padding:0;border:0;background:transparent;text-align:left}
+    .table-button:hover,.table-button[aria-expanded="true"]{text-decoration:underline}
+    tbody tr[data-rank]{cursor:pointer}
+    .debate-panel{margin-top:22px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+    .debate-header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+    .debate-header h3{margin:0 0 5px;font-size:1.1rem;overflow-wrap:anywhere}
+    .debate-close{padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+    .debate-panel h4{margin:16px 0 6px;font-size:1rem}
+    .debate-panel ul{margin:0;padding-inline-start:1.35em}
+    .debate-panel li+li{margin-top:6px}
+    .debate-note{margin:14px 0 0;font-size:.82rem;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -21,19 +38,28 @@
   <p class="deck">Across <strong>672 included threads and 12,539 comments</strong>, changes to tools, platforms and vendor terms led by discussion volume, followed by security risk. The bar lengths measure posts plus comments, not hours spent.</p>
 
   <section class="card chart-card" aria-labelledby="chart-title">
-    <div class="chart-head"><div><h2 id="chart-title">Discussion volume by subject</h2><p>Threads are assigned to one item only · sorted by total posts + comments</p></div><div class="legend" aria-label="Legend"><span class="key"><span class="swatch"></span>Direct</span><span class="key"><span class="swatch proxy"></span>Proxy estimate</span><span class="key"><span class="swatch skew"></span>Single-thread skew</span></div></div>
-    <div class="chart" role="img" aria-label="Horizontal bar chart led by vendor and tool changes at 1,167, security vulnerabilities at 1,052, and upgrades at 933">
-      <div class="row"><div class="label">Tools, platforms & vendor terms <span class="flag">~470 comments from one JetBrains pricing thread</span></div><div class="track"><div class="bar skew" style="--v:1167"></div></div><div class="value">1,167</div></div>
-      <div class="row"><div class="label">Security vulnerabilities & dependency risk</div><div class="track"><div class="bar" style="--v:1052"></div></div><div class="value">1,052</div></div>
-      <div class="row"><div class="label">Language, framework & runtime upgrades</div><div class="track"><div class="bar proxy" style="--v:933"></div></div><div class="value">933</div></div>
-      <div class="row"><div class="label">Management expectations for AI tools</div><div class="track"><div class="bar proxy" style="--v:882"></div></div><div class="value">882</div></div>
-      <div class="row"><div class="label">Complex or legacy architectures</div><div class="track"><div class="bar" style="--v:776"></div></div><div class="value">776</div></div>
-      <div class="row"><div class="label">Dates, time zones, encoding & validation</div><div class="track"><div class="bar" style="--v:692"></div></div><div class="value">692</div></div>
-      <div class="row"><div class="label">Builds, tests & CI pipelines</div><div class="track"><div class="bar" style="--v:571"></div></div><div class="value">571</div></div>
-      <div class="row"><div class="label">Performance problems</div><div class="track"><div class="bar" style="--v:387"></div></div><div class="value">387</div></div>
-      <div class="row"><div class="label">Reviewing others’ code, including AI code</div><div class="track"><div class="bar proxy" style="--v:345"></div></div><div class="value">345</div></div>
-      <div class="row"><div class="label">Production incidents & outages</div><div class="track"><div class="bar" style="--v:277"></div></div><div class="value">277</div></div>
+    <div class="chart-head"><div><h2 id="chart-title">Discussion volume by subject</h2><p>Threads are assigned to one item only · sorted by total posts + comments</p><p id="chart-hint">Click a bar to see the key arguments</p></div><div class="legend" aria-label="Legend"><span class="key"><span class="swatch"></span>Direct</span><span class="key"><span class="swatch proxy"></span>Proxy estimate</span><span class="key"><span class="swatch skew"></span>Single-thread skew</span></div></div>
+    <div class="chart" role="group" aria-labelledby="chart-title" aria-describedby="chart-hint">
+      <button type="button" class="row chart-button" data-rank="4" aria-controls="debate-panel" aria-expanded="false"><span class="label">Tools, platforms & vendor terms <span class="flag">~470 comments from one JetBrains pricing thread</span></span><span class="track" aria-hidden="true"><span class="bar skew" style="--v:1167"></span></span><span class="value">1,167</span></button>
+      <button type="button" class="row chart-button" data-rank="1" aria-controls="debate-panel" aria-expanded="false"><span class="label">Security vulnerabilities & dependency risk</span><span class="track" aria-hidden="true"><span class="bar" style="--v:1052"></span></span><span class="value">1,052</span></button>
+      <button type="button" class="row chart-button" data-rank="9" aria-controls="debate-panel" aria-expanded="false"><span class="label">Language, framework & runtime upgrades</span><span class="track" aria-hidden="true"><span class="bar proxy" style="--v:933"></span></span><span class="value">933</span></button>
+      <button type="button" class="row chart-button" data-rank="10" aria-controls="debate-panel" aria-expanded="false"><span class="label">Management expectations for AI tools</span><span class="track" aria-hidden="true"><span class="bar proxy" style="--v:882"></span></span><span class="value">882</span></button>
+      <button type="button" class="row chart-button" data-rank="5" aria-controls="debate-panel" aria-expanded="false"><span class="label">Complex or legacy architectures</span><span class="track" aria-hidden="true"><span class="bar" style="--v:776"></span></span><span class="value">776</span></button>
+      <button type="button" class="row chart-button" data-rank="8" aria-controls="debate-panel" aria-expanded="false"><span class="label">Dates, time zones, encoding & validation</span><span class="track" aria-hidden="true"><span class="bar" style="--v:692"></span></span><span class="value">692</span></button>
+      <button type="button" class="row chart-button" data-rank="3" aria-controls="debate-panel" aria-expanded="false"><span class="label">Builds, tests & CI pipelines</span><span class="track" aria-hidden="true"><span class="bar" style="--v:571"></span></span><span class="value">571</span></button>
+      <button type="button" class="row chart-button" data-rank="7" aria-controls="debate-panel" aria-expanded="false"><span class="label">Performance problems</span><span class="track" aria-hidden="true"><span class="bar" style="--v:387"></span></span><span class="value">387</span></button>
+      <button type="button" class="row chart-button" data-rank="2" aria-controls="debate-panel" aria-expanded="false"><span class="label">Reviewing others’ code, including AI code</span><span class="track" aria-hidden="true"><span class="bar proxy" style="--v:345"></span></span><span class="value">345</span></button>
+      <button type="button" class="row chart-button" data-rank="6" aria-controls="debate-panel" aria-expanded="false"><span class="label">Production incidents & outages</span><span class="track" aria-hidden="true"><span class="bar" style="--v:277"></span></span><span class="value">277</span></button>
     </div>
+    <section id="debate-panel" class="debate-panel" aria-labelledby="debate-item" hidden>
+      <div class="debate-header">
+        <div><h3 id="debate-item" tabindex="-1" aria-describedby="debate-basis"></h3><span id="debate-basis" class="tag"></span></div>
+        <button type="button" class="debate-close" aria-label="Close debate details">Close</button>
+      </div>
+      <h4>Key arguments in the debate</h4>
+      <div id="debate-arguments"></div>
+      <p class="debate-note">Arguments are paraphrased by Claude from top-voted and randomly sampled comments. They reflect what commenters said, not verified facts.</p>
+    </section>
   </section>
 
   <aside class="caveat" aria-label="Important caveat"><strong>Read this as attention, not effort.</strong><p>This measures how much each subject was discussed, not time spent. Reddit is not representative of developers. The Arctic Shift archive holds about 89% of the comments visible on live Reddit.</p></aside>
@@ -41,20 +67,164 @@
   <section class="card table-wrap" aria-labelledby="table-title"><h2 id="table-title">Top ten items and measurement basis</h2><div class="table-scroll"><table>
     <thead><tr><th>Rank</th><th>Item</th><th class="num">Posts</th><th class="num">Comments</th><th class="num">Total</th><th>Basis</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Patching security vulnerabilities and assessing dependency risk</td><td class="num">36</td><td class="num">1,016</td><td class="num">1,052</td><td class="basis"><span class="tag">Direct</span>Remote-code-execution waves; npm worms; abandoned PyPI packages</td></tr>
-      <tr><td>2</td><td>Reviewing code written by others, including AI-generated code</td><td class="num">22</td><td class="num">323</td><td class="num">345</td><td class="basis"><span class="tag proxy">Proxy · understated</span>Unreviewed PRs, maintainer advice, AI rewrites and the future of hand-written code</td></tr>
-      <tr><td>3</td><td>Waiting for builds, tests and CI pipelines, and keeping them working</td><td class="num">16</td><td class="num">555</td><td class="num">571</td><td class="basis"><span class="tag">Direct</span>Makefiles, CI speed-ups, formatting, testing and GitHub Actions outages</td></tr>
-      <tr><td>4</td><td>Dealing with changes to tools, platforms and vendor terms</td><td class="num">11</td><td class="num">1,156</td><td class="num">1,167</td><td class="basis"><span class="tag">Direct</span><span class="tag skew">Skewed</span>JetBrains pricing thread alone contributed about 470 comments</td></tr>
-      <tr><td>5</td><td>Working in complex or legacy architectures without enough documentation</td><td class="num">19</td><td class="num">757</td><td class="num">776</td><td class="basis"><span class="tag">Direct</span>Microservices, cellular architecture, DDD and replaceability</td></tr>
-      <tr><td>6</td><td>Responding to production incidents and outages</td><td class="num">5</td><td class="num">272</td><td class="num">277</td><td class="basis"><span class="tag">Direct</span>Outage postmortems, kill bugs and boot timeouts</td></tr>
-      <tr><td>7</td><td>Tracking down performance problems</td><td class="num">26</td><td class="num">361</td><td class="num">387</td><td class="basis"><span class="tag">Direct</span>Zig libc and SQLite, memory allocation and benchmark integrity</td></tr>
-      <tr><td>8</td><td>Handling edge cases in dates, time zones, text encoding and input validation</td><td class="num">15</td><td class="num">677</td><td class="num">692</td><td class="basis"><span class="tag">Direct</span>Password-rules thread alone contributed 315 comments</td></tr>
-      <tr><td>9</td><td>Upgrading to new language, framework or runtime versions</td><td class="num">64</td><td class="num">869</td><td class="num">933</td><td class="basis"><span class="tag proxy">Proxy · overstated</span>Release threads mostly discussed new features rather than upgrade pain</td></tr>
-      <tr><td>10</td><td>Meeting management’s productivity expectations for AI tools</td><td class="num">11</td><td class="num">871</td><td class="num">882</td><td class="basis"><span class="tag proxy">Proxy · overstated</span>Morale and survey threads mostly concerned job loss</td></tr>
+      <tr data-rank="1"><td>1</td><td><button type="button" class="table-button" data-rank="1" aria-controls="debate-panel" aria-expanded="false">Patching security vulnerabilities and assessing dependency risk</button></td><td class="num">36</td><td class="num">1,016</td><td class="num">1,052</td><td class="basis"><span class="tag">Direct</span>Remote-code-execution waves; npm worms; abandoned PyPI packages</td></tr>
+      <tr data-rank="2"><td>2</td><td><button type="button" class="table-button" data-rank="2" aria-controls="debate-panel" aria-expanded="false">Reviewing code written by others, including AI-generated code</button></td><td class="num">22</td><td class="num">323</td><td class="num">345</td><td class="basis"><span class="tag proxy">Proxy · understated</span>Unreviewed PRs, maintainer advice, AI rewrites and the future of hand-written code</td></tr>
+      <tr data-rank="3"><td>3</td><td><button type="button" class="table-button" data-rank="3" aria-controls="debate-panel" aria-expanded="false">Waiting for builds, tests and CI pipelines, and keeping them working</button></td><td class="num">16</td><td class="num">555</td><td class="num">571</td><td class="basis"><span class="tag">Direct</span>Makefiles, CI speed-ups, formatting, testing and GitHub Actions outages</td></tr>
+      <tr data-rank="4"><td>4</td><td><button type="button" class="table-button" data-rank="4" aria-controls="debate-panel" aria-expanded="false">Dealing with changes to tools, platforms and vendor terms</button></td><td class="num">11</td><td class="num">1,156</td><td class="num">1,167</td><td class="basis"><span class="tag">Direct</span><span class="tag skew">Skewed</span>JetBrains pricing thread alone contributed about 470 comments</td></tr>
+      <tr data-rank="5"><td>5</td><td><button type="button" class="table-button" data-rank="5" aria-controls="debate-panel" aria-expanded="false">Working in complex or legacy architectures without enough documentation</button></td><td class="num">19</td><td class="num">757</td><td class="num">776</td><td class="basis"><span class="tag">Direct</span>Microservices, cellular architecture, DDD and replaceability</td></tr>
+      <tr data-rank="6"><td>6</td><td><button type="button" class="table-button" data-rank="6" aria-controls="debate-panel" aria-expanded="false">Responding to production incidents and outages</button></td><td class="num">5</td><td class="num">272</td><td class="num">277</td><td class="basis"><span class="tag">Direct</span>Outage postmortems, kill bugs and boot timeouts</td></tr>
+      <tr data-rank="7"><td>7</td><td><button type="button" class="table-button" data-rank="7" aria-controls="debate-panel" aria-expanded="false">Tracking down performance problems</button></td><td class="num">26</td><td class="num">361</td><td class="num">387</td><td class="basis"><span class="tag">Direct</span>Zig libc and SQLite, memory allocation and benchmark integrity</td></tr>
+      <tr data-rank="8"><td>8</td><td><button type="button" class="table-button" data-rank="8" aria-controls="debate-panel" aria-expanded="false">Handling edge cases in dates, time zones, text encoding and input validation</button></td><td class="num">15</td><td class="num">677</td><td class="num">692</td><td class="basis"><span class="tag">Direct</span>Password-rules thread alone contributed 315 comments</td></tr>
+      <tr data-rank="9"><td>9</td><td><button type="button" class="table-button" data-rank="9" aria-controls="debate-panel" aria-expanded="false">Upgrading to new language, framework or runtime versions</button></td><td class="num">64</td><td class="num">869</td><td class="num">933</td><td class="basis"><span class="tag proxy">Proxy · overstated</span>Release threads mostly discussed new features rather than upgrade pain</td></tr>
+      <tr data-rank="10"><td>10</td><td><button type="button" class="table-button" data-rank="10" aria-controls="debate-panel" aria-expanded="false">Meeting management’s productivity expectations for AI tools</button></td><td class="num">11</td><td class="num">871</td><td class="num">882</td><td class="basis"><span class="tag proxy">Proxy · overstated</span>Morale and survey threads mostly concerned job loss</td></tr>
     </tbody>
   </table></div></section>
 
   <footer><p><span class="statline">Method.</span> Latest 1,000 r/programming posts in the Arctic Shift archive. Excluded 328 moderator-removed threads and all moderator comments, leaving 672 threads and 12,539 comments. Each included thread maps to one item. Metric = posts + comments in mapped threads.</p><p><span class="statline">AI context.</span> 28% of comments in the AI topic mention AI, versus 5–11% in other topics. Of the 328 moderator removals, 154 were AI-related. Source: Arctic Shift Reddit archive.</p></footer>
 </main>
+<template id="arguments-1">
+  <ul>
+    <li>Fatigue dominates: teams describe patching critical bugs all week as one '2Shell' disclosure follows another (PHP, Java, Brotli, Ruby, NGINX, OpenSSH, Linux kernel).</li>
+    <li>AI is speeding up discovery. Researchers credited AI tools with finding exploits, and one Java bug was reportedly found in about an hour. Some see a new era; others say such claims hide the effort and failed attempts behind them.</li>
+    <li>Vendor response is under fire: Ubuntu and Red Hat were criticized for taking more than two weeks to ship a fixed kernel, and disclosure suffered from broken embargoes and premature proof-of-concept videos.</li>
+    <li>Many push back on blaming PHP or Java as languages: like Heartbleed and Shellshock, the bugs are serious because the software is everywhere, and the Java bug sat in hand-written assembly, not Java code.</li>
+    <li>Dependency risk is structural: npm's deep dependency trees and install-time scripts, 544 unmaintained PyPI packages still downloaded over 100 million times a month, and proposals for PyPI to build all binaries from source.</li>
+    <li>Without an inventory of where libraries run, patching drags on for weeks, as people remember from Log4j.</li>
+  </ul>
+</template>
+<template id="arguments-2">
+  <ul>
+    <li>Review is now the bottleneck: writing a patch is cheap, careful human review is not, and maintainers are buried in AI-generated pull requests that their submitters don't understand.</li>
+    <li>Maintainers are removing 'good first issue' labels because they attract AI-generated pull requests. Policies against this can't be enforced, and engineers report the same problem in private company repositories.</li>
+    <li>On scale: at about 20,000 pull requests and 1.4 million changed lines a week, commenters asked whether anyone still understands Shopify's system. Shopify engineers pointed to exact output matching and controlled traffic rollout.</li>
+    <li>Tests must not come from the same AI: the ParticleDB lesson is that you need trusted test harnesses the AI never touches.</li>
+    <li>Many argue code remains the most precise specification, because English is not exact enough. Experienced developers say they still catch the missing edge cases, but find review work far less satisfying than writing code.</li>
+  </ul>
+</template>
+<template id="arguments-3">
+  <ul>
+    <li>make is defended because it has been installed nearly everywhere for 50 years, and criticized for BSD/GNU differences and workarounds for tools that don't produce files. Alternatives such as just, Taskfile and CMake split opinion.</li>
+    <li>Many CI speed-up posts were called basic (caching, not rebuilding everything), and readers were surprised large companies made those mistakes for years.</li>
+    <li>Practical lesson: CI machines running at 100% CPU are slower than ones with headroom, a known queuing-theory effect.</li>
+    <li>Some argue generous hardware hides inefficiency; others say hardware is cheaper than engineering time.</li>
+    <li>GitHub Actions outages stall even self-hosted runners, and some teams are moving to self-hosted alternatives such as Forgejo.</li>
+    <li>A formatter must never change behavior; renaming or reordering code belongs in a linter.</li>
+  </ul>
+</template>
+<template id="arguments-4">
+  <ul>
+    <li>JetBrains defenders say its market shrank because companies hire fewer developers and AI tools replace IDE time. Critics are angry about paying more for a stronger AI focus while IDE quality drops, and some have cancelled. Others note the price is small compared with a developer's salary.</li>
+    <li>GitHub Sponsors: excessive fees ran for about two years and an early report went unanswered. People argued whether it was a bug or something closer to fraud, and GitHub apologized publicly.</li>
+    <li>Deno's runtime ending after the Cloudflare deal was read as an acqui-hire and a warning about relying on venture-funded runtimes, though competition from Deno and Bun did improve Node.js.</li>
+    <li>Dependence on GitHub: tying Go import paths to repositories worries people. The common answers are vendoring dependencies, mirroring them internally, or relying on the Go module proxy.</li>
+    <li>Email: you mostly pay for trust. A few large providers control deliverability, and self-hosting has become unreliable even when configured correctly.</li>
+  </ul>
+</template>
+<template id="arguments-5">
+  <ul>
+    <li>Microservices: Conway's law means architecture mirrors the org chart. The most common advice is to start with a modular monolith and split only when it hurts, though a monolith shared by 150 developers is painful too. Some argue for medium-sized services.</li>
+    <li>Slack's single requests fanning out into hundreds of internal calls: critics say fix the fan-out first; others say this is what large systems look like, and to pay off operational debt before re-architecting.</li>
+    <li>Documentation only helps if it explains why. Outdated docs split opinion, and indispensable engineers are rarely rewarded, so they tend to leave with their knowledge.</li>
+    <li>Clean, hexagonal and onion architecture are the same idea under different names. Domain-driven design is mostly about shared language, while skeptics say real projects ignore textbook patterns for cost reasons.</li>
+  </ul>
+</template>
+<template id="arguments-6">
+  <ul>
+    <li>Microsoft's postmortem described three causes coming together: a latent lock-contention bug, a load surge that triggered it, and capacity that was already out of service.</li>
+    <li>Practitioners said the real failure was recovery: traffic could not be brought back gradually without knocking services over again.</li>
+    <li>Blame debate: decades of organically grown code combined with laying off experienced engineers, versus AI-written code. A popular joke was that nobody understands either the old or the new code.</li>
+    <li>Big outages usually need several unlikely things to go wrong at once, after which every assumption about normal behavior fails.</li>
+    <li>Internet-dependent safety systems and office software that only works online were questioned. The postmortem's format, a long post on X, was also criticized.</li>
+  </ul>
+</template>
+<template id="arguments-7">
+  <ul>
+    <li>Zig's libc rewrite making SQLite about 12,000 times slower came from repeated strlen calls. That reopened the debate on null-terminated versus length-prefixed strings, including the memory cost of storing lengths.</li>
+    <li>Performance claims such as 'faster than Rust' were widely treated as marketing built on flawed comparisons.</li>
+    <li>Allocators keep freed memory for reuse on purpose, and most large C projects use custom strategies such as arenas.</li>
+    <li>Memory access costs hundreds of CPU instructions, so data layout often matters more than instruction counts. Flat arrays and handles cut cache misses.</li>
+    <li>Many argue most code runs 10 to 100 times slower than the hardware allows, because languages traded machine efficiency for developer time.</li>
+  </ul>
+</template>
+<template id="arguments-8">
+  <ul>
+    <li>Password rules frustrate everyone: required special characters that exclude some characters, length limits applied at login but not at sign-up, and silent truncation.</li>
+    <li>The security guidance commenters cited: allow length up to 64 characters, drop character-class rules and forced rotation, and prefer passkeys. Several suspect that a 20-character maximum means passwords are stored in plain text. A minority note that a maximum length can guard against hashing attacks, but 20 is far too low.</li>
+    <li>Ending leap seconds from 2027 was welcomed, but past leap seconds and Unix time's handling of them remain. Adding a day to a timestamp is not time-zone-agnostic because of daylight saving time.</li>
+    <li>The Turkish dotted and dotless i breaks locale-dependent case conversion; some force an invariant locale. Text was never simple, people just ignored the edge cases before.</li>
+  </ul>
+</template>
+<template id="arguments-9">
+  <ul>
+    <li>Projects stuck on Java 8 break on newer versions because of the module system and old libraries.</li>
+    <li>Python does not follow semantic versioning, so minor releases can break code, while enterprise upgrade cycles are slower than many assume.</li>
+    <li>TypeScript 7.1 restored the compiler API so tooling can finally move off version 6. TypeScript doesn't use semantic versioning either.</li>
+    <li>C++26: national bodies voted against the draft over unfinished contracts. People argued about whether the process is working, suggested moving contracts to a separate specification, and many find the new reflection syntax ugly.</li>
+    <li>Note: these release threads mostly discussed new features rather than upgrade pain, so this item is a proxy.</li>
+  </ul>
+</template>
+<template id="arguments-10">
+  <ul>
+    <li>Burnout comes from layoff fear combined with management pushing AI and expecting more output; many say the reward has gone out of the job while the pace has increased.</li>
+    <li>Developers describe layoffs at companies going all-in on AI. Many would quit but find no other profession that interests them or pays as well.</li>
+    <li>Programming can still be fun as a hobby, but people are upset about losing it as a well-paid career. Some describe AI taking away the part of the job they enjoyed, and debate whether developers should have unionized.</li>
+    <li>Skeptics question how representative developer surveys are, as Stack Overflow's survey responses fell from over 100,000 to about 30,000.</li>
+    <li>A minority view: AI still makes serious logic errors, skilled developers use it well, and self-employment is one way forward.</li>
+  </ul>
+</template>
+<script>
+  const panel = document.getElementById('debate-panel');
+  const heading = document.getElementById('debate-item');
+  const basisTag = document.getElementById('debate-basis');
+  const argumentsList = document.getElementById('debate-arguments');
+  const bars = new Map([...document.querySelectorAll('.chart-button')].map(button => [button.dataset.rank, button]));
+  const tableButtons = new Map([...document.querySelectorAll('.table-button')].map(button => [button.dataset.rank, button]));
+  let selected = null;
+  let opener = null;
+
+  function setExpanded(rank, expanded) {
+    bars.get(rank).setAttribute('aria-expanded', expanded);
+    tableButtons.get(rank).setAttribute('aria-expanded', expanded);
+  }
+
+  function closeDebate(focusTarget = opener) {
+    setExpanded(selected, false);
+    selected = null;
+    opener = null;
+    panel.hidden = true;
+    focusTarget.focus();
+  }
+
+  function toggleDebate(button) {
+    const rank = button.dataset.rank;
+    if (selected === rank) {
+      closeDebate(button);
+      return;
+    }
+    if (selected !== null) setExpanded(selected, false);
+    selected = rank;
+    opener = button;
+    const bar = bars.get(rank).querySelector('.bar');
+    const basis = bar.classList.contains('skew') ? 'Skewed' : bar.classList.contains('proxy') ? 'Proxy' : 'Direct';
+    heading.textContent = tableButtons.get(rank).textContent;
+    basisTag.textContent = basis;
+    basisTag.className = 'tag' + (basis === 'Skewed' ? ' skew' : basis === 'Proxy' ? ' proxy' : '');
+    argumentsList.replaceChildren(document.getElementById('arguments-' + rank).content.cloneNode(true));
+    setExpanded(rank, true);
+    panel.hidden = false;
+    heading.focus({preventScroll: true});
+    const {top, bottom} = heading.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) panel.scrollIntoView({block: 'start'});
+  }
+
+  for (const button of bars.values()) button.addEventListener('click', () => toggleDebate(button));
+  for (const button of tableButtons.values()) {
+    button.closest('tr').addEventListener('click', () => toggleDebate(button));
+  }
+  panel.querySelector('.debate-close').addEventListener('click', () => closeDebate());
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeDebate();
+  });
+</script>
 </body>
 </html>
