@@ -1,0 +1,218 @@
+{
+  "overview": {
+    "title": "Across all ten items",
+    "struggles": [
+      "Keeping up with a run of critical security bugs and deep, poorly maintained dependency trees.",
+      "Reviewing code they didn't write, increasingly produced by AI, faster than anyone can check it.",
+      "Losing control over the tools, platforms and vendors their work depends on.",
+      "Living with complex existing systems after the people who understood them have left.",
+      "Job insecurity, as management pushes AI and expects more output."
+    ],
+    "priorities": [
+      "Simplicity and control: modular monoliths before microservices, tools that are already installed, the ability to leave a platform.",
+      "Reliability over novelty: Postgres was praised for reverting unfinished features, and conservative releases were preferred to fast ones.",
+      "Fast, safe change: patching and deploying often, without downtime.",
+      "Keeping their own skills and the part of the work they enjoy.",
+      "Honest information: real benchmarks, readable postmortems, articles written by people."
+    ],
+    "views": [
+      "The mood is tired and skeptical rather than excited. AI dominates the AI topic, where 28% of comments mention it (5% to 11% elsewhere), and the tone there is mostly anxious or critical.",
+      "Many blame management decisions such as layoffs, AI mandates and vendor strategy more than the technology itself.",
+      "There is a strong minority of craft-focused developers who enjoy deep performance, language and systems work and welcomed computer science that isn't about AI."
+    ],
+    "modernization": "Modernization pain shows up as old runtimes that break on upgrade (Java 8), architectures split too early, knowledge that walks out with experienced engineers, and AI-assisted rewrites whose results few people understand. The advice that comes up most often: fix operational basics (deployment automation, observability) before re-architecting, and keep the design as simple as the problem allows.",
+    "ai": "AI shows up in three ways: as a faster way to find security bugs, as a flood of code and pull requests that humans must review, and as management pressure and job risk. Developers accept it as a tool where it demonstrably helps, but distrust it as a replacement for review, testing or experienced people."
+  },
+  "items": {
+    "1": {
+      "struggles": [
+        "A run of critical remote-code-execution bugs in widely used software (PHP, OpenJDK, NGINX, OpenSSH, the Linux kernel) within weeks.",
+        "Waiting for vendors: Ubuntu and Red Hat took more than two weeks to ship a fixed kernel.",
+        "Not knowing where a vulnerable library runs; without an inventory, patching drags on for weeks.",
+        "Dependency risk: npm install scripts that run code on download, unmaintained PyPI packages still in heavy use, and compiled packages that may not match their source."
+      ],
+      "priorities": [
+        "Fast, low-risk patching, by designing systems for frequent zero-downtime updates. One payments team is working towards patching within an hour of an advisory.",
+        "Mitigations they can apply before a patch ships, such as disabling a protocol feature or setting a JVM flag.",
+        "Smaller, auditable dependency sets: vendored dependencies, internal mirrors, binaries built from source."
+      ],
+      "views": [
+        "Prevailing: the pace is exhausting, and AI makes it faster for anyone to find exploitable bugs.",
+        "Counterview: the languages are not the problem; these bugs matter because the software is everywhere. Some doubt that the exploits work outside lab setups, and blame security vendors' hype."
+      ],
+      "modernization": "Commenters argue for designing systems for frequent zero-downtime updates; long-running systems with old dependencies and no inventory are where patching drags on longest.",
+      "ai": "Researchers credited AI tools with finding several of these bugs quickly."
+    },
+    "2": {
+      "struggles": [
+        "Maintainers receive more AI-generated pull requests than they can review, often from submitters who don't understand the change; one count found 1,553 unreviewed pull requests in Next.js.",
+        "For many developers, reviewing agent output has replaced writing code, and they find the work less satisfying.",
+        "Very large AI-assisted rewrites, such as Shopify's at about 20,000 pull requests and 1.4 million changed lines a week, that no person can fully review.",
+        "AI-written tests that can't prove AI-written code correct, as Jepsen's test of ParticleDB showed."
+      ],
+      "priorities": [
+        "Trusted tests and verification that the AI cannot change.",
+        "Contributions from people who understand the change, discussed with maintainers first and backed by tests or a reproducer.",
+        "Keeping code as the precise specification instead of English prompts."
+      ],
+      "views": [
+        "Prevailing: human review is now the bottleneck, and AI makes it worse, in open source and private company repositories alike.",
+        "Counterview: some report agents speeding up side projects dramatically, and Shopify's engineers argue exact output matching and gradual traffic rollout made their rewrite safe."
+      ],
+      "modernization": "AI agents are being used to rewrite legacy systems; the open question readers raise is who understands and owns the result.",
+      "ai": "This is where AI changes the daily job most directly: less writing, more checking."
+    },
+    "3": {
+      "struggles": [
+        "Slow CI pipelines and end-to-end test runs, often from rebuilding everything instead of only what changed.",
+        "Awkward build tooling: differences between BSD and GNU make, workarounds for tools that don't produce files, and CMake that is hard to learn.",
+        "CI depending on a hosted service: GitHub Actions outages stall even self-hosted runners."
+      ],
+      "priorities": [
+        "Fast feedback through caching and building only what changed, especially in monorepos.",
+        "Tools that are already installed and approved over the best tool on paper.",
+        "Leaving CPU headroom on CI machines, which runs faster than running them at 100%."
+      ],
+      "views": [
+        "Many CI improvement posts were seen as basic, and readers were surprised that large companies got the basics wrong for years.",
+        "Opinion splits on hardware: generous resources hide inefficiency, versus hardware being cheaper than engineering time.",
+        "Formatters must never change behavior; anything more belongs in a linter."
+      ],
+      "modernization": "Large monorepos need builds that only touch affected projects; commenters noted Microsoft does not solve this for .NET out of the box.",
+      "ai": "Little AI discussion here; this is mostly about tools and process."
+    },
+    "4": {
+      "struggles": [
+        "Price rises and shifting priorities from tool vendors: JetBrains announced a price rise for 1 February 2027 and a stronger AI focus, while users report buggier releases.",
+        "Platform fees and terms that fail quietly: GitHub Sponsors kept most of the donations for about two years.",
+        "Products discontinued after acquisitions: Deno's runtime gets one more year of maintenance after the Cloudflare deal.",
+        "Lock-in to GitHub through Go import paths and CI, and email delivery controlled by a few large providers."
+      ],
+      "priorities": [
+        "Stability and core product quality over new AI features.",
+        "The ability to leave a platform: mirrors, vendored dependencies, self-hosted alternatives such as Forgejo.",
+        "Transparency from vendors when something goes wrong."
+      ],
+      "views": [
+        "Prevailing: distrust of vendors' direction, especially an AI-first strategy at the expense of core quality; some have cancelled subscriptions.",
+        "Counterview: JetBrains' market shrank for reasons beyond its control, an IDE costs little compared with a developer's salary, and the GitHub Sponsors fees may have been a bug, not intent."
+      ],
+      "modernization": "Commenters read Deno's end as a warning against building on venture-funded runtimes, which matters when choosing a platform to modernize onto.",
+      "ai": "AI is reshaping tool vendors' business models, and developers fear core product quality pays the price."
+    },
+    "5": {
+      "struggles": [
+        "Microservice systems split too early or too far, often mirroring the org chart (Conway's law).",
+        "Extreme fan-out: one Slack request can trigger hundreds of internal calls.",
+        "Knowledge locked in a few people's heads, and documentation that is missing or out of date.",
+        "Large monoliths shared by many teams are painful too."
+      ],
+      "priorities": [
+        "Simplicity first: a modular monolith, splitting only when it becomes necessary, or medium-sized services.",
+        "Paying off operational debt, such as manual deployments and weak observability, before re-architecting.",
+        "Documentation that explains why decisions were made, not just what the code does."
+      ],
+      "views": [
+        "Prevailing: architecture fashions come and go; the right architecture fits the team and the problem.",
+        "Counterview: microservices work well with an excellent developer environment and observability, and the complexity of large systems is often necessary.",
+        "Cynicism: indispensable engineers are rarely rewarded and tend to leave, taking their knowledge with them."
+      ],
+      "modernization": "This is the core modernization lesson in the data: don't decompose for its own sake, fix operational basics first, and capture knowledge before it walks out of the door.",
+      "ai": "Some suggest a shared domain language also helps when prompting AI agents; otherwise AI plays a small role here."
+    },
+    "6": {
+      "struggles": [
+        "Latent bugs that only surface under unusual load.",
+        "Recovery: bringing traffic back gradually without knocking services over again.",
+        "Legacy code that nobody understands after experienced engineers leave or are laid off."
+      ],
+      "priorities": [
+        "Controlled recovery, with gradual traffic reintroduction and protection against traffic stampedes.",
+        "Keeping experienced engineers, and publishing postmortems in a readable form.",
+        "Safety-relevant systems that don't depend on internet services."
+      ],
+      "views": [
+        "Prevailing: losing experienced engineers is a bigger risk than AI-written code, though many joke that nobody understands the old code or the new AI code.",
+        "Counterview: software is hard, and large outages usually need several unlikely failures at once."
+      ],
+      "modernization": "Commenters link outages to the loss of experienced engineers, which is a risk for any modernization plan that reduces senior staff.",
+      "ai": "AI-written code is blamed in jokes more than in evidence; most comments point to organizational causes."
+    },
+    "7": {
+      "struggles": [
+        "Hidden regressions, such as Zig's libc rewrite making SQLite about 12,000 times slower through repeated strlen calls.",
+        "Misleading benchmarks and performance marketing.",
+        "Memory behavior that surprises, such as allocators keeping freed memory, and cache misses.",
+        "Hardware that goes unused: many argue most code runs 10 to 100 times slower than it could."
+      ],
+      "priorities": [
+        "Measure before making claims, and use honest benchmarks.",
+        "Data layout and memory access patterns before micro-optimizations.",
+        "Detecting CPU features at runtime for the hottest code paths."
+      ],
+      "views": [
+        "Prevailing: languages and habits trade machine efficiency for developer time.",
+        "A strong craft community enjoys deep performance work and welcomed computer science that isn't about AI.",
+        "Ongoing debate: null-terminated versus length-prefixed strings."
+      ],
+      "modernization": "Rewrites and library swaps can introduce large regressions that only careful benchmarking catches.",
+      "ai": "Some 'faster than Rust' claims came from AI-generated code and comparisons, which drew distrust."
+    },
+    "8": {
+      "struggles": [
+        "Password rules that break on special characters, limits applied at login but not at sign-up, and silent truncation.",
+        "Time: daylight saving time, adding a day not being time-zone-agnostic, and leap seconds already in the data.",
+        "Text: locale-dependent case conversion (the Turkish i), whitespace and emoji handling."
+      ],
+      "priorities": [
+        "Following the standards: OWASP and NIST password guidance, and passkeys.",
+        "Fewer special cases; the end of leap seconds from 2027 was welcomed.",
+        "An invariant locale for internal text processing."
+      ],
+      "views": [
+        "Prevailing: text and time were never simple; people just ignored the edge cases before.",
+        "Many suspect that short password limits mean passwords are stored in plain text."
+      ],
+      "modernization": "Little direct modernization discussion; the edge cases themselves were the topic.",
+      "ai": "Little AI discussion here."
+    },
+    "9": {
+      "struggles": [
+        "Old Java 8 applications break on newer runtimes because of the module system and old libraries.",
+        "Python minor releases can break code because Python doesn't use semantic versioning, and enterprise upgrade cycles lag behind.",
+        "Tooling blocked until compilers expose their APIs again, as with TypeScript 6 to 7.",
+        "Growing language complexity: unfinished C++26 contracts and new C# syntax that many dislike."
+      ],
+      "priorities": [
+        "Predictable versioning and stable APIs.",
+        "Features that prevent errors: union and result types, and UTF-8 by default.",
+        "Real performance gains from upgrades; Python 3.15's roughly 15% speedup was welcomed."
+      ],
+      "views": [
+        "Prevailing: developers welcome useful features but resent complexity creep and breaking changes.",
+        "Note: these release threads mostly discussed new features rather than upgrade pain, so this item is a proxy."
+      ],
+      "modernization": "Old runtime versions are one of the clearest modernization barriers in the data.",
+      "ai": "Some new libraries and languages are assumed to be AI-generated, which lowers trust in them."
+    },
+    "10": {
+      "struggles": [
+        "Fear of layoffs while management pushes AI and expects more output.",
+        "Losing the part of the job they enjoyed, and feeling their skills fade; some say they forgot how to think like a developer.",
+        "No other career that interests them or pays as well."
+      ],
+      "priorities": [
+        "Job security and pay.",
+        "Meaningful work, and keeping their own skills.",
+        "Using AI where it helps, on their own terms."
+      ],
+      "views": [
+        "Prevailing: resentment and grief. Programming as a hobby is fine; losing it as a well-paid career is the problem. Some argue developers should have unionized.",
+        "Counterview: AI still makes serious logic errors, so skilled developers remain needed, and self-employment is one way forward.",
+        "Note: this item is a proxy built from the morale and survey threads, which mostly concern job loss."
+      ],
+      "modernization": "Little direct modernization discussion; the morale picture is the context in which AI-driven programs land.",
+      "ai": "This is the emotional center of the AI discussion: AI as a management instrument rather than a tool."
+    }
+  }
+}

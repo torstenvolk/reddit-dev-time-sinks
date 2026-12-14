@@ -26,6 +26,12 @@
     .debate-panel h4{margin:16px 0 6px;font-size:1rem}
     .debate-panel ul{margin:0;padding-inline-start:1.35em}
     .debate-panel li+li{margin-top:6px}
+    .detail-grid:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:16px}
+    .detail-grid h4{margin:0 0 6px}
+    .detail-views{grid-column:1/-1}
+    .detail-angle{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+    .detail-angle p{margin:0}
+    @media(max-width:760px){.detail-grid:not([hidden]){grid-template-columns:minmax(0,1fr)}}
     .debate-note{margin:14px 0 0;font-size:.82rem;color:var(--muted)}
   </style>
 </head>
@@ -51,13 +57,23 @@
       <button type="button" class="row chart-button" data-rank="2" aria-controls="debate-panel" aria-expanded="false"><span class="label">Reviewing others’ code, including AI code</span><span class="track" aria-hidden="true"><span class="bar proxy" style="--v:345"></span></span><span class="value">345</span></button>
       <button type="button" class="row chart-button" data-rank="6" aria-controls="debate-panel" aria-expanded="false"><span class="label">Production incidents & outages</span><span class="track" aria-hidden="true"><span class="bar" style="--v:277"></span></span><span class="value">277</span></button>
     </div>
-    <section id="debate-panel" class="debate-panel" aria-labelledby="debate-item" hidden>
+    <section id="debate-panel" class="debate-panel" aria-labelledby="debate-item">
       <div class="debate-header">
-        <div><h3 id="debate-item" tabindex="-1" aria-describedby="debate-basis"></h3><span id="debate-basis" class="tag"></span></div>
-        <button type="button" class="debate-close" aria-label="Close debate details">Close</button>
+        <div><h3 id="debate-item" tabindex="-1" aria-describedby="debate-basis">Across all ten items</h3><span id="debate-basis" class="tag" hidden></span></div>
+        <button type="button" class="debate-close" aria-label="Close debate details" hidden>Close</button>
       </div>
-      <h4>Key arguments in the debate</h4>
-      <div id="debate-arguments"></div>
+      <p id="detail-status" role="status"></p>
+      <div id="detail-grid" class="detail-grid" hidden>
+        <div><h4>What developers struggle with</h4><ul id="detail-struggles"></ul></div>
+        <div><h4>Their priorities</h4><ul id="detail-priorities"></ul></div>
+        <div class="detail-views"><h4>What they think</h4><ul id="detail-views"></ul></div>
+        <div class="detail-angle"><h4>App modernization angle</h4><p id="detail-modernization"></p></div>
+        <div class="detail-angle"><h4>AI-assisted development angle</h4><p id="detail-ai"></p></div>
+      </div>
+      <div id="debate-arguments-section" hidden>
+        <h4>Key arguments in the debate</h4>
+        <div id="debate-arguments"></div>
+      </div>
       <p class="debate-note">Arguments are paraphrased by Claude from top-voted and randomly sampled comments. They reflect what commenters said, not verified facts.</p>
     </section>
   </section>
@@ -179,8 +195,48 @@
   const argumentsList = document.getElementById('debate-arguments');
   const bars = new Map([...document.querySelectorAll('.chart-button')].map(button => [button.dataset.rank, button]));
   const tableButtons = new Map([...document.querySelectorAll('.table-button')].map(button => [button.dataset.rank, button]));
+  const closeButton = panel.querySelector('.debate-close');
+  const argumentsSection = document.getElementById('debate-arguments-section');
+  const detailGrid = document.getElementById('detail-grid');
+  const detailStatus = document.getElementById('detail-status');
+  const fields = ['struggles', 'priorities', 'views', 'modernization', 'ai'];
   let selected = null;
   let opener = null;
+  let details;
+
+  function renderDetails() {
+    const detail = selected === null ? details.overview : details.items[selected];
+    if (selected === null) heading.textContent = detail.title;
+    for (const field of fields) {
+      const target = document.getElementById('detail-' + field);
+      if (Array.isArray(detail[field])) {
+        target.replaceChildren(...detail[field].map(text => {
+          const item = document.createElement('li');
+          item.textContent = text;
+          return item;
+        }));
+      } else {
+        target.textContent = detail[field];
+      }
+    }
+    detailGrid.hidden = false;
+  }
+
+  detailStatus.textContent = 'Loading discussion details…';
+  fetch('./detail.json')
+    .then(response => {
+      if (!response.ok) throw new Error('Could not load discussion details');
+      return response.json();
+    })
+    .then(data => {
+      details = data;
+      renderDetails();
+      detailStatus.hidden = true;
+    })
+    .catch(() => {
+      details = undefined;
+      detailStatus.textContent = 'Discussion details could not be loaded.';
+    });
 
   function setExpanded(rank, expanded) {
     bars.get(rank).setAttribute('aria-expanded', expanded);
@@ -188,10 +244,16 @@
   }
 
   function closeDebate(focusTarget = opener) {
+    if (selected === null) return;
     setExpanded(selected, false);
     selected = null;
     opener = null;
-    panel.hidden = true;
+    heading.textContent = 'Across all ten items';
+    basisTag.hidden = true;
+    closeButton.hidden = true;
+    argumentsSection.hidden = true;
+    argumentsList.replaceChildren();
+    if (details) renderDetails();
     focusTarget.focus();
   }
 
@@ -211,7 +273,10 @@
     basisTag.className = 'tag' + (basis === 'Skewed' ? ' skew' : basis === 'Proxy' ? ' proxy' : '');
     argumentsList.replaceChildren(document.getElementById('arguments-' + rank).content.cloneNode(true));
     setExpanded(rank, true);
-    panel.hidden = false;
+    basisTag.hidden = false;
+    closeButton.hidden = false;
+    argumentsSection.hidden = false;
+    if (details) renderDetails();
     heading.focus({preventScroll: true});
     const {top, bottom} = heading.getBoundingClientRect();
     if (top < 0 || bottom > window.innerHeight) panel.scrollIntoView({block: 'start'});
@@ -221,7 +286,7 @@
   for (const button of tableButtons.values()) {
     button.closest('tr').addEventListener('click', () => toggleDebate(button));
   }
-  panel.querySelector('.debate-close').addEventListener('click', () => closeDebate());
+  closeButton.addEventListener('click', () => closeDebate());
   panel.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeDebate();
   });
